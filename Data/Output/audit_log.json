@@ -1,0 +1,28 @@
+﻿{
+  "timestamp_utc": "2026-12-30T13:20:21.4291375Z",
+  "source_file": "Ornek_Tedarik_Sozlesmesi.docx",
+  "response_id": "DQU1a-Riotfszw_mosnoAQ",
+  "model_version": "gemini-3.5-flash-lite",
+  "overall_risk": "Critical",
+  "clause_count": 6,
+  "risk_counts": {
+    "Critical": 2,
+    "High": 1,
+    "Medium": 1,
+    "Low": 2
+  },
+  "usage": {
+    "prompt_tokens": 502,
+    "candidate_tokens": 1166,
+    "total_tokens": 1668
+  },
+  "masked_token_keys": [
+    "[IBAN_02]",
+    "[MAIL_03]",
+    "[MAIL_04]",
+    "[TC_01]",
+    "[TEL_05]",
+    "[TEL_06]"
+  ],
+  "contains_raw_pii": false
+}

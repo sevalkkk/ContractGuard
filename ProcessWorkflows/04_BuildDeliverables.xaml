@@ -1,0 +1,343 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="_04_BuildDeliverables" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_clausesRowCount" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_strResponseId" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strOverallRisk" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strAuditJsonPath" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strDocxPath" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strExcelPath" Type="OutArgument(x:String)" />
+    <x:Property Name="in_strFileName" Type="InArgument(x:String)" />
+    <x:Property Name="in_strOutputFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_dictTokenMap" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_strJsonResponse" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>_04_BuildDeliverables_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models.FilterBuilder</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Helpers.TypeDetailsCustomization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Activities</x:String>
+      <x:String>UiPath.Platform.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.FTP.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="_04_BuildDeliverables" sap:VirtualizedContainerService.HintSize="1038,2197" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="boolHasOpenXml" />
+      <Variable x:TypeArguments="x:String" Name="strRedLineText" />
+      <Variable x:TypeArguments="x:String" Name="strAuditJsonText" />
+      <Variable x:TypeArguments="x:Int32" Name="intTotalTokens" />
+      <Variable x:TypeArguments="x:Int32" Name="intCandidateTokens" />
+      <Variable x:TypeArguments="x:Int32" Name="intPromptTokens" />
+      <Variable x:TypeArguments="x:String" Name="strResponseID" />
+      <Variable x:TypeArguments="x:String" Name="strModelVersion" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtSummary" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtClauses" />
+      <Variable x:TypeArguments="x:String" Name="strBaseName" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="479,122" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[in_strOutputFolder]" />
+    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,241" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strBaseName]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[System.IO.Path.GetFileNameWithoutExtension(If(String.IsNullOrWhiteSpace(in_strFileName), "Sozlesme", in_strFileName))]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_strExcelPath]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_strOutputFolder, "Risk_Matrisi_" &amp; strBaseName &amp; ".xlsx")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_strDocxPath]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_strOutputFolder, "Redline_" &amp; strBaseName &amp; ".docx")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[out_strAuditJsonPath]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_strOutputFolder, "audit_log.json")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <Sequence sap:VirtualizedContainerService.HintSize="479,861" sap2010:WorkflowViewState.IdRef="Sequence_5">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,57" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+        <ui:CommentOut.Body>
+          <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="450,328" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim raw As String = If(in_strJsonResponse, &quot;&quot;).Trim()&#xD;&#xA;If raw.StartsWith(&quot;&quot;&quot;&quot;) AndAlso raw.EndsWith(&quot;&quot;&quot;&quot;) Then&#xD;&#xA;    raw = Newtonsoft.Json.JsonConvert.DeserializeObject(Of String)(raw)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim root = Newtonsoft.Json.Linq.JObject.Parse(raw)&#xD;&#xA;out_strModelVersion = If(root(&quot;modelVersion&quot;)?.ToString(), &quot;&quot;)&#xD;&#xA;out_strResponseId = If(root(&quot;responseId&quot;)?.ToString(), &quot;&quot;)&#xD;&#xA;&#xD;&#xA;Dim getInt As Func(Of Newtonsoft.Json.Linq.JToken, String, Integer) =&#xD;&#xA;    Function(parent As Newtonsoft.Json.Linq.JToken, key As String) As Integer&#xD;&#xA;        If parent Is Nothing Then Return 0&#xD;&#xA;        Dim t = parent(key)&#xD;&#xA;        If t Is Nothing OrElse t.Type = Newtonsoft.Json.Linq.JTokenType.Null Then Return 0&#xD;&#xA;        Dim v As Integer&#xD;&#xA;        Return If(Integer.TryParse(t.ToString(), v), v, 0)&#xD;&#xA;    End Function&#xD;&#xA;&#xD;&#xA;Dim usage = root(&quot;usageMetadata&quot;)&#xD;&#xA;out_intPromptTokens = getInt(usage, &quot;promptTokenCount&quot;)&#xD;&#xA;out_intCandidateTokens = getInt(usage, &quot;candidatesTokenCount&quot;)&#xD;&#xA;out_intTotalTokens = getInt(usage, &quot;totalTokenCount&quot;)&#xD;&#xA;&#xD;&#xA;Dim innerToken = root.SelectToken(&quot;candidates[0].content.parts[0].text&quot;)&#xD;&#xA;If innerToken Is Nothing OrElse String.IsNullOrWhiteSpace(innerToken.ToString()) Then&#xD;&#xA;    Throw New System.InvalidOperationException(&quot;Gemini yanıtında metin içeriği bulunamadı.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim innerText As String = innerToken.ToString().Trim()&#xD;&#xA;If innerText.StartsWith(&quot;```&quot;) Then&#xD;&#xA;    innerText = System.Text.RegularExpressions.Regex.Replace(&#xD;&#xA;        innerText, &quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim()&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim token = Newtonsoft.Json.Linq.JToken.Parse(innerText)&#xD;&#xA;Dim arr As Newtonsoft.Json.Linq.JArray&#xD;&#xA;&#xD;&#xA;If TypeOf token Is Newtonsoft.Json.Linq.JArray Then&#xD;&#xA;    arr = DirectCast(token, Newtonsoft.Json.Linq.JArray)&#xD;&#xA;ElseIf TypeOf token Is Newtonsoft.Json.Linq.JObject Then&#xD;&#xA;    Dim foundArr = token.SelectTokens(&quot;$..*&quot;).&#xD;&#xA;        OfType(Of Newtonsoft.Json.Linq.JArray)().&#xD;&#xA;        FirstOrDefault(Function(a) a.Count &gt; 0 AndAlso TypeOf a(0) Is Newtonsoft.Json.Linq.JObject)&#xD;&#xA;    arr = If(foundArr IsNot Nothing, foundArr, New Newtonsoft.Json.Linq.JArray() From {token})&#xD;&#xA;Else&#xD;&#xA;    Throw New Newtonsoft.Json.JsonReaderException(&quot;Beklenen JSON array/object bulunamadı.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim getField As Func(Of Newtonsoft.Json.Linq.JToken, String(), String) =&#xD;&#xA;    Function(tok As Newtonsoft.Json.Linq.JToken, keys As String()) As String&#xD;&#xA;        Dim obj = TryCast(tok, Newtonsoft.Json.Linq.JObject)&#xD;&#xA;        If obj Is Nothing Then Return &quot;&quot;&#xD;&#xA;        For Each k In keys&#xD;&#xA;            Dim v = obj.GetValue(k, StringComparison.OrdinalIgnoreCase)&#xD;&#xA;            If v IsNot Nothing AndAlso v.Type &lt;&gt; Newtonsoft.Json.Linq.JTokenType.Null Then&#xD;&#xA;                If TypeOf v Is Newtonsoft.Json.Linq.JObject Then&#xD;&#xA;                    Dim subObj = DirectCast(v, Newtonsoft.Json.Linq.JObject)&#xD;&#xA;                    For Each subKey In {&quot;text&quot;, &quot;value&quot;, &quot;summary&quot;, &quot;detail&quot;, &quot;content&quot;}&#xD;&#xA;                        Dim subVal = subObj.GetValue(subKey, StringComparison.OrdinalIgnoreCase)&#xD;&#xA;                        If subVal IsNot Nothing AndAlso subVal.Type &lt;&gt; Newtonsoft.Json.Linq.JTokenType.Null Then&#xD;&#xA;                            Dim sSub As String = subVal.ToString().Trim()&#xD;&#xA;                            If sSub.Length &gt; 0 Then Return sSub&#xD;&#xA;                        End If&#xD;&#xA;                    Next&#xD;&#xA;                End If&#xD;&#xA;                Dim s As String = v.ToString().Trim()&#xD;&#xA;                If s.Length &gt; 0 Then Return s&#xD;&#xA;            End If&#xD;&#xA;        Next&#xD;&#xA;        Return &quot;&quot;&#xD;&#xA;    End Function&#xD;&#xA;&#xD;&#xA;Dim dt As New System.Data.DataTable()&#xD;&#xA;dt.Columns.Add(&quot;madde_no&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;konu&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;risk_seviyesi&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;analiz&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;redline_onerisi&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;aksiyon&quot;, GetType(String))&#xD;&#xA;&#xD;&#xA;Dim counts As New System.Collections.Generic.Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase) From {&#xD;&#xA;    {&quot;Critical&quot;, 0}, {&quot;High&quot;, 0}, {&quot;Medium&quot;, 0}, {&quot;Low&quot;, 0}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;For Each item In arr&#xD;&#xA;    Dim maddeNo As String = getField(item, {&quot;madde_no&quot;, &quot;clause_no&quot;, &quot;madde&quot;, &quot;clause&quot;, &quot;no&quot;})&#xD;&#xA;    Dim konu As String = getField(item, {&quot;konu&quot;, &quot;topic&quot;, &quot;title&quot;, &quot;baslik&quot;, &quot;subject&quot;})&#xD;&#xA;    If String.IsNullOrWhiteSpace(konu) AndAlso maddeNo.Contains(&quot;-&quot;) Then&#xD;&#xA;        Dim parts = maddeNo.Split(New Char() {&quot;-&quot;c}, 2)&#xD;&#xA;        maddeNo = parts(0).Trim()&#xD;&#xA;        konu = parts(1).Trim()&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    Dim risk As String = getField(item, {&quot;risk_seviyesi&quot;, &quot;risk_puani&quot;, &quot;risk_level&quot;, &quot;risk&quot;, &quot;severity&quot;})&#xD;&#xA;    If String.IsNullOrWhiteSpace(risk) Then risk = &quot;Low&quot;&#xD;&#xA;&#xD;&#xA;    Dim analiz As String = getField(item, {&#xD;&#xA;        &quot;analiz&quot;, &quot;analysis&quot;, &quot;aciklama&quot;, &quot;hak&quot;, &quot;summary&quot;,&#xD;&#xA;        &quot;gerekce&quot;, &quot;detay&quot;, &quot;degerlendirme&quot;, &quot;risk_aciklamasi&quot;, &quot;aciklama_detayi&quot;&#xD;&#xA;    })&#xD;&#xA;    If String.IsNullOrWhiteSpace(analiz) Then analiz = &quot;(Model çıktısında analiz alanı boş geldi)&quot;&#xD;&#xA;&#xD;&#xA;    Dim redline As String = getField(item, {&quot;redline_onerisi&quot;, &quot;redline&quot;, &quot;suggested_redline&quot;, &quot;revize&quot;})&#xD;&#xA;    Dim aksiyon As String = getField(item, {&quot;aksiyon&quot;, &quot;action&quot;, &quot;recommendation&quot;, &quot;next_step&quot;})&#xD;&#xA;&#xD;&#xA;    dt.Rows.Add(maddeNo, konu, risk, analiz, redline, aksiyon)&#xD;&#xA;    counts(risk) = If(counts.ContainsKey(risk), counts(risk) + 1, 1)&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;out_dtClauses = dt&#xD;&#xA;&#xD;&#xA;Dim dtSum As New System.Data.DataTable()&#xD;&#xA;dtSum.Columns.Add(&quot;Risk_Seviyesi&quot;, GetType(String))&#xD;&#xA;dtSum.Columns.Add(&quot;Adet&quot;, GetType(Integer))&#xD;&#xA;For Each kvp In counts&#xD;&#xA;    dtSum.Rows.Add(kvp.Key, kvp.Value)&#xD;&#xA;Next&#xD;&#xA;out_dtSummary = dtSum&#xD;&#xA;&#xD;&#xA;out_strOverallRisk = If(counts(&quot;Critical&quot;) &gt; 0, &quot;Critical&quot;,&#xD;&#xA;                     If(counts(&quot;High&quot;) &gt; 0, &quot;High&quot;,&#xD;&#xA;                     If(counts(&quot;Medium&quot;) &gt; 0, &quot;Medium&quot;, &quot;Low&quot;)))&#xD;&#xA;&#xD;&#xA;Dim tokenKeys As New System.Collections.Generic.List(Of String)()&#xD;&#xA;If in_dictTokenMap IsNot Nothing Then&#xD;&#xA;    tokenKeys.AddRange(in_dictTokenMap.Keys)&#xD;&#xA;    tokenKeys.Sort()&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim auditObj As New Newtonsoft.Json.Linq.JObject() From {&#xD;&#xA;    {&quot;timestamp_utc&quot;, DateTime.UtcNow.ToString(&quot;o&quot;)},&#xD;&#xA;    {&quot;source_file&quot;, If(in_strFileName, &quot;&quot;)},&#xD;&#xA;    {&quot;response_id&quot;, out_strResponseId},&#xD;&#xA;    {&quot;model_version&quot;, out_strModelVersion},&#xD;&#xA;    {&quot;overall_risk&quot;, out_strOverallRisk},&#xD;&#xA;    {&quot;clause_count&quot;, dt.Rows.Count},&#xD;&#xA;    {&quot;risk_counts&quot;, Newtonsoft.Json.Linq.JObject.FromObject(counts)},&#xD;&#xA;    {&quot;usage&quot;, New Newtonsoft.Json.Linq.JObject() From {&#xD;&#xA;        {&quot;prompt_tokens&quot;, out_intPromptTokens},&#xD;&#xA;        {&quot;candidate_tokens&quot;, out_intCandidateTokens},&#xD;&#xA;        {&quot;total_tokens&quot;, out_intTotalTokens}&#xD;&#xA;    }},&#xD;&#xA;    {&quot;masked_token_keys&quot;, Newtonsoft.Json.Linq.JArray.FromObject(tokenKeys)},&#xD;&#xA;    {&quot;contains_raw_pii&quot;, False}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;out_strAuditJsonText = auditObj.ToString(Newtonsoft.Json.Formatting.Indented)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,268" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_strJsonResponse">[in_strJsonResponse]</InArgument>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_dictTokenMap">[in_dictTokenMap]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_strFileName">[in_strFileName]</InArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtClauses">[dtClauses]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtSummary">[dtSummary]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_strOverallRisk">[out_strOverallRisk]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_strModelVersion">[strModelVersion]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_strResponseId">[strResponseID]</OutArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_intPromptTokens">[intPromptTokens]</OutArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_intCandidateTokens">[intCandidateTokens]</OutArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_intTotalTokens">[intTotalTokens]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_strAuditJsonText">[strAuditJsonText]</OutArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+          </Sequence>
+        </ui:CommentOut.Body>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:CommentOut>
+      <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim raw As String = If(in_strJsonResponse, &quot;&quot;).Trim()&#xD;&#xA;If raw.StartsWith(&quot;&quot;&quot;&quot;) AndAlso raw.EndsWith(&quot;&quot;&quot;&quot;) Then&#xD;&#xA;    raw = Newtonsoft.Json.JsonConvert.DeserializeObject(Of String)(raw)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim root = Newtonsoft.Json.Linq.JObject.Parse(raw)&#xD;&#xA;out_strModelVersion = If(root(&quot;modelVersion&quot;)?.ToString(), &quot;&quot;)&#xD;&#xA;out_strResponseId = If(root(&quot;responseId&quot;)?.ToString(), &quot;&quot;)&#xD;&#xA;&#xD;&#xA;Dim getInt As Func(Of Newtonsoft.Json.Linq.JToken, String, Integer) =&#xD;&#xA;    Function(parent As Newtonsoft.Json.Linq.JToken, key As String) As Integer&#xD;&#xA;        If parent Is Nothing Then Return 0&#xD;&#xA;        Dim t = parent(key)&#xD;&#xA;        If t Is Nothing OrElse t.Type = Newtonsoft.Json.Linq.JTokenType.Null Then Return 0&#xD;&#xA;        Dim v As Integer&#xD;&#xA;        Return If(Integer.TryParse(t.ToString(), v), v, 0)&#xD;&#xA;    End Function&#xD;&#xA;&#xD;&#xA;Dim usage = root(&quot;usageMetadata&quot;)&#xD;&#xA;out_intPromptTokens = getInt(usage, &quot;promptTokenCount&quot;)&#xD;&#xA;out_intCandidateTokens = getInt(usage, &quot;candidatesTokenCount&quot;)&#xD;&#xA;out_intTotalTokens = getInt(usage, &quot;totalTokenCount&quot;)&#xD;&#xA;&#xD;&#xA;Dim innerToken = root.SelectToken(&quot;candidates[0].content.parts[0].text&quot;)&#xD;&#xA;If innerToken Is Nothing OrElse String.IsNullOrWhiteSpace(innerToken.ToString()) Then&#xD;&#xA;    Throw New System.InvalidOperationException(&quot;Gemini yanıtında metin içeriği bulunamadı.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim innerText As String = innerToken.ToString().Trim()&#xD;&#xA;If innerText.StartsWith(&quot;```&quot;) Then&#xD;&#xA;    innerText = System.Text.RegularExpressions.Regex.Replace(&#xD;&#xA;        innerText, &quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim()&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim token = Newtonsoft.Json.Linq.JToken.Parse(innerText)&#xD;&#xA;Dim arr As Newtonsoft.Json.Linq.JArray&#xD;&#xA;&#xD;&#xA;If TypeOf token Is Newtonsoft.Json.Linq.JArray Then&#xD;&#xA;    arr = DirectCast(token, Newtonsoft.Json.Linq.JArray)&#xD;&#xA;ElseIf TypeOf token Is Newtonsoft.Json.Linq.JObject Then&#xD;&#xA;    Dim foundArr = token.SelectTokens(&quot;$..*&quot;).&#xD;&#xA;        OfType(Of Newtonsoft.Json.Linq.JArray)().&#xD;&#xA;        FirstOrDefault(Function(a) a.Count &gt; 0 AndAlso TypeOf a(0) Is Newtonsoft.Json.Linq.JObject)&#xD;&#xA;    arr = If(foundArr IsNot Nothing, foundArr, New Newtonsoft.Json.Linq.JArray() From {token})&#xD;&#xA;Else&#xD;&#xA;    Throw New Newtonsoft.Json.JsonReaderException(&quot;Beklenen JSON array/object bulunamadı.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim tokenToText As Func(Of Newtonsoft.Json.Linq.JToken, String) = Nothing&#xD;&#xA;tokenToText = Function(t As Newtonsoft.Json.Linq.JToken) As String&#xD;&#xA;    If t Is Nothing OrElse t.Type = Newtonsoft.Json.Linq.JTokenType.Null Then Return &quot;&quot;&#xD;&#xA;    If TypeOf t Is Newtonsoft.Json.Linq.JArray Then&#xD;&#xA;        Dim parts As New System.Collections.Generic.List(Of String)()&#xD;&#xA;        For Each el In DirectCast(t, Newtonsoft.Json.Linq.JArray)&#xD;&#xA;            Dim txt = tokenToText(el)&#xD;&#xA;            If Not String.IsNullOrWhiteSpace(txt) Then parts.Add(txt)&#xD;&#xA;        Next&#xD;&#xA;        Return String.Join(&quot;; &quot;, parts)&#xD;&#xA;    End If&#xD;&#xA;    If TypeOf t Is Newtonsoft.Json.Linq.JObject Then&#xD;&#xA;        Dim subObj = DirectCast(t, Newtonsoft.Json.Linq.JObject)&#xD;&#xA;        For Each subKey In {&quot;text&quot;, &quot;value&quot;, &quot;summary&quot;, &quot;detail&quot;, &quot;content&quot;, &quot;action&quot;, &quot;aksiyon&quot;, &quot;step&quot;}&#xD;&#xA;            Dim subVal = subObj.GetValue(subKey, StringComparison.OrdinalIgnoreCase)&#xD;&#xA;            Dim txt = tokenToText(subVal)&#xD;&#xA;            If Not String.IsNullOrWhiteSpace(txt) Then Return txt&#xD;&#xA;        Next&#xD;&#xA;    End If&#xD;&#xA;    Return t.ToString().Trim()&#xD;&#xA;End Function&#xD;&#xA;&#xD;&#xA;Dim getField As Func(Of Newtonsoft.Json.Linq.JToken, String(), String) =&#xD;&#xA;    Function(tok As Newtonsoft.Json.Linq.JToken, keys As String()) As String&#xD;&#xA;        Dim obj = TryCast(tok, Newtonsoft.Json.Linq.JObject)&#xD;&#xA;        If obj Is Nothing Then Return &quot;&quot;&#xD;&#xA;        For Each k In keys&#xD;&#xA;            Dim v = obj.GetValue(k, StringComparison.OrdinalIgnoreCase)&#xD;&#xA;            Dim s As String = tokenToText(v)&#xD;&#xA;            If Not String.IsNullOrWhiteSpace(s) Then Return s&#xD;&#xA;        Next&#xD;&#xA;        Return &quot;&quot;&#xD;&#xA;    End Function&#xD;&#xA;&#xD;&#xA;Dim dt As New System.Data.DataTable()&#xD;&#xA;dt.Columns.Add(&quot;madde_no&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;konu&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;risk_seviyesi&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;analiz&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;redline_onerisi&quot;, GetType(String))&#xD;&#xA;dt.Columns.Add(&quot;aksiyon&quot;, GetType(String))&#xD;&#xA;&#xD;&#xA;Dim counts As New System.Collections.Generic.Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase) From {&#xD;&#xA;    {&quot;Critical&quot;, 0}, {&quot;High&quot;, 0}, {&quot;Medium&quot;, 0}, {&quot;Low&quot;, 0}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;Dim rowIndex As Integer = 0&#xD;&#xA;For Each item In arr&#xD;&#xA;    rowIndex += 1&#xD;&#xA;&#xD;&#xA;    Dim maddeNo As String = getField(item, {&quot;madde_no&quot;, &quot;clause_no&quot;, &quot;madde&quot;, &quot;clause&quot;, &quot;no&quot;})&#xD;&#xA;    Dim konu As String = getField(item, {&quot;konu&quot;, &quot;topic&quot;, &quot;title&quot;, &quot;baslik&quot;, &quot;subject&quot;})&#xD;&#xA;    If String.IsNullOrWhiteSpace(konu) AndAlso maddeNo.Contains(&quot;-&quot;) Then&#xD;&#xA;        Dim parts = maddeNo.Split(New Char() {&quot;-&quot;c}, 2)&#xD;&#xA;        maddeNo = parts(0).Trim()&#xD;&#xA;        konu = parts(1).Trim()&#xD;&#xA;    End If&#xD;&#xA;    If String.IsNullOrWhiteSpace(maddeNo) Then maddeNo = &quot;Madde &quot; &amp; rowIndex.ToString()&#xD;&#xA;    If String.IsNullOrWhiteSpace(konu) Then konu = &quot;Genel Değerlendirme&quot;&#xD;&#xA;&#xD;&#xA;    Dim riskRaw As String = getField(item, {&quot;risk_seviyesi&quot;, &quot;risk_puani&quot;, &quot;risk_level&quot;, &quot;risk&quot;, &quot;severity&quot;})&#xD;&#xA;    Dim risk As String = &quot;Low&quot;&#xD;&#xA;    If Not String.IsNullOrWhiteSpace(riskRaw) Then&#xD;&#xA;        Select Case riskRaw.Trim().ToLowerInvariant()&#xD;&#xA;            Case &quot;critical&quot;, &quot;kritik&quot; : risk = &quot;Critical&quot;&#xD;&#xA;            Case &quot;high&quot;, &quot;yuksek&quot;, &quot;yüksek&quot; : risk = &quot;High&quot;&#xD;&#xA;            Case &quot;medium&quot;, &quot;orta&quot; : risk = &quot;Medium&quot;&#xD;&#xA;            Case &quot;low&quot;, &quot;dusuk&quot;, &quot;düşük&quot; : risk = &quot;Low&quot;&#xD;&#xA;            Case Else : risk = riskRaw.Trim()&#xD;&#xA;        End Select&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    Dim redline As String = getField(item, {&quot;redline_onerisi&quot;, &quot;redline&quot;, &quot;suggested_redline&quot;, &quot;revize&quot;})&#xD;&#xA;    If String.IsNullOrWhiteSpace(redline) Then&#xD;&#xA;        redline = &quot;Mevcut madde hukuk ekibi tarafından revize edilmelidir.&quot;&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    Dim analiz As String = getField(item, {&#xD;&#xA;        &quot;analiz&quot;, &quot;analysis&quot;, &quot;aciklama&quot;, &quot;hak&quot;, &quot;summary&quot;,&#xD;&#xA;        &quot;gerekce&quot;, &quot;detay&quot;, &quot;degerlendirme&quot;, &quot;risk_aciklamasi&quot;, &quot;aciklama_detayi&quot;&#xD;&#xA;    })&#xD;&#xA;    If String.IsNullOrWhiteSpace(analiz) Then&#xD;&#xA;        analiz = &quot;Model analiz alanı boş döndü; önerilen revizyon: &quot; &amp; redline&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    Dim aksiyon As String = getField(item, {&#xD;&#xA;        &quot;aksiyon&quot;, &quot;action&quot;, &quot;recommendation&quot;, &quot;next_step&quot;, &quot;next_steps&quot;, &quot;nextsteps&quot;,&#xD;&#xA;        &quot;onerilen_aksiyon&quot;, &quot;hukuki_aksiyon&quot;, &quot;aksiyon_onerisi&quot;, &quot;oneri&quot;, &quot;follow_up&quot;&#xD;&#xA;    })&#xD;&#xA;    If String.IsNullOrWhiteSpace(aksiyon) Then&#xD;&#xA;        Select Case risk&#xD;&#xA;            Case &quot;Critical&quot;&#xD;&#xA;                aksiyon = &quot;İmzalamayı durdur; Hukuk ve KVKK/Uyum ekibine acil eskalasyon yap.&quot;&#xD;&#xA;            Case &quot;High&quot;&#xD;&#xA;                aksiyon = &quot;Hukuk onayı al; redline önerisini karşı tarafa müzakere maddesi olarak ilet.&quot;&#xD;&#xA;            Case &quot;Medium&quot;&#xD;&#xA;                aksiyon = &quot;İlgili iş birimiyle teyit et; redline notunu revizyon turuna ekle.&quot;&#xD;&#xA;            Case Else&#xD;&#xA;                aksiyon = &quot;Standart kontrol sonrası onaylanabilir.&quot;&#xD;&#xA;        End Select&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    dt.Rows.Add(maddeNo, konu, risk, analiz, redline, aksiyon)&#xD;&#xA;    counts(risk) = If(counts.ContainsKey(risk), counts(risk) + 1, 1)&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;out_dtClauses = dt&#xD;&#xA;&#xD;&#xA;Dim dtSum As New System.Data.DataTable()&#xD;&#xA;dtSum.Columns.Add(&quot;Risk_Seviyesi&quot;, GetType(String))&#xD;&#xA;dtSum.Columns.Add(&quot;Adet&quot;, GetType(Integer))&#xD;&#xA;For Each kvp In counts&#xD;&#xA;    dtSum.Rows.Add(kvp.Key, kvp.Value)&#xD;&#xA;Next&#xD;&#xA;out_dtSummary = dtSum&#xD;&#xA;&#xD;&#xA;out_strOverallRisk = If(counts(&quot;Critical&quot;) &gt; 0, &quot;Critical&quot;,&#xD;&#xA;                     If(counts(&quot;High&quot;) &gt; 0, &quot;High&quot;,&#xD;&#xA;                     If(counts(&quot;Medium&quot;) &gt; 0, &quot;Medium&quot;, &quot;Low&quot;)))&#xD;&#xA;&#xD;&#xA;Dim tokenKeys As New System.Collections.Generic.List(Of String)()&#xD;&#xA;If in_dictTokenMap IsNot Nothing Then&#xD;&#xA;    tokenKeys.AddRange(in_dictTokenMap.Keys)&#xD;&#xA;    tokenKeys.Sort()&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim auditObj As New Newtonsoft.Json.Linq.JObject() From {&#xD;&#xA;    {&quot;timestamp_utc&quot;, DateTime.UtcNow.ToString(&quot;o&quot;)},&#xD;&#xA;    {&quot;source_file&quot;, If(in_strFileName, &quot;&quot;)},&#xD;&#xA;    {&quot;response_id&quot;, out_strResponseId},&#xD;&#xA;    {&quot;model_version&quot;, out_strModelVersion},&#xD;&#xA;    {&quot;overall_risk&quot;, out_strOverallRisk},&#xD;&#xA;    {&quot;clause_count&quot;, dt.Rows.Count},&#xD;&#xA;    {&quot;risk_counts&quot;, Newtonsoft.Json.Linq.JObject.FromObject(counts)},&#xD;&#xA;    {&quot;usage&quot;, New Newtonsoft.Json.Linq.JObject() From {&#xD;&#xA;        {&quot;prompt_tokens&quot;, out_intPromptTokens},&#xD;&#xA;        {&quot;candidate_tokens&quot;, out_intCandidateTokens},&#xD;&#xA;        {&quot;total_tokens&quot;, out_intTotalTokens}&#xD;&#xA;    }},&#xD;&#xA;    {&quot;masked_token_keys&quot;, Newtonsoft.Json.Linq.JArray.FromObject(tokenKeys)},&#xD;&#xA;    {&quot;contains_raw_pii&quot;, False}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;out_strAuditJsonText = auditObj.ToString(Newtonsoft.Json.Formatting.Indented)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="434,57" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+        <ui:InvokeCode.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="in_strJsonResponse">[in_strJsonResponse]</InArgument>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_dictTokenMap">[in_dictTokenMap]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_strFileName">[in_strFileName]</InArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtClauses">[dtClauses]</OutArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtSummary">[dtSummary]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_strOverallRisk">[out_strOverallRisk]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_strModelVersion">[strModelVersion]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_strResponseId">[strResponseID]</OutArgument>
+          <OutArgument x:TypeArguments="x:Int32" x:Key="out_intPromptTokens">[intPromptTokens]</OutArgument>
+          <OutArgument x:TypeArguments="x:Int32" x:Key="out_intCandidateTokens">[intCandidateTokens]</OutArgument>
+          <OutArgument x:TypeArguments="x:Int32" x:Key="out_intTotalTokens">[intTotalTokens]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_strAuditJsonText">[strAuditJsonText]</OutArgument>
+        </ui:InvokeCode.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeCode>
+      <ui:WriteRange DataTable="[dtClauses]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="434,275" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="RiskMatrisi" StartingCell="A1" WorkbookPath="[out_strExcelPath]" />
+      <ui:WriteRange DataTable="[dtSummary]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="434,275" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Ozet" StartingCell="A1" WorkbookPath="[out_strExcelPath]" />
+      <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_2">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[out_clausesRowCount]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[dtClauses.Rows.Count]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="479,57" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="513,153" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" ShowExcelWindow="{x:Null}" DisplayName="Excel Process Scope" sap:VirtualizedContainerService.HintSize="416,92" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_1">
+            <ueab:ExcelProcessScopeX.Body>
+              <ActivityAction x:TypeArguments="ui:IExcelProcess">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="452,568" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ueab:ExcelApplicationCard DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="418,508" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" WorkbookPath="[out_strExcelPath]">
+                    <ueab:ExcelApplicationCard.Body>
+                      <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,291" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:ExcelWriteRange AddHeaders="True" DataTable="[dtClauses]" DisplayName="Write Range" sap:VirtualizedContainerService.HintSize="382,120" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="RiskMatrisi" StartingCell="A1" />
+                          <ui:ExcelWriteRange AddHeaders="True" DataTable="[dtSummary]" DisplayName="Write Range" sap:VirtualizedContainerService.HintSize="382,111" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_2" SheetName="Ozet" StartingCell="A1" />
+                        </Sequence>
+                      </ActivityAction>
+                    </ueab:ExcelApplicationCard.Body>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ueab:ExcelApplicationCard>
+                </Sequence>
+              </ActivityAction>
+            </ueab:ExcelProcessScopeX.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ueab:ExcelProcessScopeX>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim unmask As Func(Of String, String) = Function(s As String) As String&#xD;&#xA;    If String.IsNullOrEmpty(s) OrElse in_dictTokenMap Is Nothing Then Return If(s, &quot;&quot;)&#xD;&#xA;    Dim res As String = s&#xD;&#xA;    For Each kvp In in_dictTokenMap.OrderByDescending(Function(k) k.Key.Length)&#xD;&#xA;        If Not String.IsNullOrEmpty(kvp.Key) AndAlso Not String.IsNullOrEmpty(kvp.Value) Then&#xD;&#xA;            res = res.Replace(kvp.Key, kvp.Value)&#xD;&#xA;        End If&#xD;&#xA;    Next&#xD;&#xA;    Return res&#xD;&#xA;End Function&#xD;&#xA;&#xD;&#xA;If in_dtClauses Is Nothing Then&#xD;&#xA;    Throw New System.ArgumentNullException(&quot;in_dtClauses&quot;, &quot;Clause DataTable Nothing geldi.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim sb As New System.Text.StringBuilder()&#xD;&#xA;sb.AppendLine(&quot;SÖZLEŞME REDLINE TASLAĞI&quot;)&#xD;&#xA;sb.AppendLine(&quot;Genel Risk Seviyesi: &quot; &amp; If(in_strOverallRisk, &quot;&quot;))&#xD;&#xA;sb.AppendLine(&quot;Oluşturma Zamanı (UTC): &quot; &amp; DateTime.UtcNow.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))&#xD;&#xA;sb.AppendLine(New String(&quot;-&quot;c, 60))&#xD;&#xA;&#xD;&#xA;For Each row As System.Data.DataRow In in_dtClauses.Rows&#xD;&#xA;    sb.AppendLine(If(row(&quot;madde_no&quot;), &quot;&quot;).ToString() &amp; &quot; | &quot; &amp;&#xD;&#xA;                  If(row(&quot;konu&quot;), &quot;&quot;).ToString() &amp; &quot; | Risk: &quot; &amp;&#xD;&#xA;                  If(row(&quot;risk_seviyesi&quot;), &quot;&quot;).ToString())&#xD;&#xA;    sb.AppendLine(&quot;Analiz: &quot; &amp; unmask(If(row(&quot;analiz&quot;), &quot;&quot;).ToString()))&#xD;&#xA;    sb.AppendLine(&quot;Redline Önerisi: &quot; &amp; unmask(If(row(&quot;redline_onerisi&quot;), &quot;&quot;).ToString()))&#xD;&#xA;    sb.AppendLine(&quot;Aksiyon: &quot; &amp; unmask(If(row(&quot;aksiyon&quot;), &quot;&quot;).ToString()))&#xD;&#xA;    sb.AppendLine(New String(&quot;-&quot;c, 60))&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;out_strRedlineText = sb.ToString()&#xD;&#xA;&#xD;&#xA;' OpenXML (DocumentFormat.OpenXml) kuruluysa gerçek .docx üret; değilse .txt yedek yaz&#xD;&#xA;Dim asm = AppDomain.CurrentDomain.GetAssemblies().&#xD;&#xA;    FirstOrDefault(Function(a) a.GetName().Name.Equals(&quot;DocumentFormat.OpenXml&quot;, StringComparison.OrdinalIgnoreCase))&#xD;&#xA;&#xD;&#xA;If asm IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(in_strDocxPath) Then&#xD;&#xA;    Dim wpType = asm.GetType(&quot;DocumentFormat.OpenXml.Packaging.WordprocessingDocument&quot;)&#xD;&#xA;    Dim docTypeEnum = asm.GetType(&quot;DocumentFormat.OpenXml.WordprocessingDocumentType&quot;)&#xD;&#xA;    If docTypeEnum Is Nothing Then&#xD;&#xA;        docTypeEnum = asm.GetType(&quot;DocumentFormat.OpenXml.Wordprocessing.WordprocessingDocumentType&quot;)&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    Dim findGenericAppend = Function(targetType As Type) As System.Reflection.MethodInfo&#xD;&#xA;        Return targetType.GetMethods().&#xD;&#xA;            FirstOrDefault(Function(m) m.Name = &quot;AppendChild&quot; AndAlso m.IsGenericMethodDefinition AndAlso m.GetParameters().Length = 1)&#xD;&#xA;    End Function&#xD;&#xA;&#xD;&#xA;    If wpType IsNot Nothing AndAlso docTypeEnum IsNot Nothing Then&#xD;&#xA;        Dim docTypeVal = System.Enum.Parse(docTypeEnum, &quot;Document&quot;)&#xD;&#xA;        Dim createMethod = wpType.GetMethod(&quot;Create&quot;, New Type() {GetType(String), docTypeEnum})&#xD;&#xA;&#xD;&#xA;        Using doc = DirectCast(createMethod.Invoke(Nothing, New Object() {in_strDocxPath, docTypeVal}), IDisposable)&#xD;&#xA;            Dim mainPartProp = wpType.GetProperty(&quot;MainDocumentPart&quot;)&#xD;&#xA;            Dim mainPart = mainPartProp.GetValue(doc)&#xD;&#xA;            If mainPart Is Nothing Then&#xD;&#xA;                wpType.GetMethod(&quot;AddMainDocumentPart&quot;, Type.EmptyTypes).Invoke(doc, Nothing)&#xD;&#xA;                mainPart = mainPartProp.GetValue(doc)&#xD;&#xA;            End If&#xD;&#xA;&#xD;&#xA;            Dim docCls = asm.GetType(&quot;DocumentFormat.OpenXml.Wordprocessing.Document&quot;)&#xD;&#xA;            Dim bodyCls = asm.GetType(&quot;DocumentFormat.OpenXml.Wordprocessing.Body&quot;)&#xD;&#xA;            Dim pCls = asm.GetType(&quot;DocumentFormat.OpenXml.Wordprocessing.Paragraph&quot;)&#xD;&#xA;            Dim rCls = asm.GetType(&quot;DocumentFormat.OpenXml.Wordprocessing.Run&quot;)&#xD;&#xA;            Dim tCls = asm.GetType(&quot;DocumentFormat.OpenXml.Wordprocessing.Text&quot;)&#xD;&#xA;&#xD;&#xA;            Dim dObj = Activator.CreateInstance(docCls)&#xD;&#xA;            Dim bObj = Activator.CreateInstance(bodyCls)&#xD;&#xA;&#xD;&#xA;            Dim appendToRun = findGenericAppend(rCls).MakeGenericMethod(tCls)&#xD;&#xA;            Dim appendToPara = findGenericAppend(pCls).MakeGenericMethod(rCls)&#xD;&#xA;            Dim appendToBody = findGenericAppend(bodyCls).MakeGenericMethod(pCls)&#xD;&#xA;            Dim appendToDoc = findGenericAppend(docCls).MakeGenericMethod(bodyCls)&#xD;&#xA;&#xD;&#xA;            For Each line In out_strRedlineText.Split({vbCrLf, vbLf}, StringSplitOptions.None)&#xD;&#xA;                Dim pObj = Activator.CreateInstance(pCls)&#xD;&#xA;                Dim rObj = Activator.CreateInstance(rCls)&#xD;&#xA;                Dim tObj = Activator.CreateInstance(tCls, New Object() {line})&#xD;&#xA;                appendToRun.Invoke(rObj, New Object() {tObj})&#xD;&#xA;                appendToPara.Invoke(pObj, New Object() {rObj})&#xD;&#xA;                appendToBody.Invoke(bObj, New Object() {pObj})&#xD;&#xA;            Next&#xD;&#xA;&#xD;&#xA;            appendToDoc.Invoke(dObj, New Object() {bObj})&#xD;&#xA;            mainPart.GetType().GetProperty(&quot;Document&quot;).SetValue(mainPart, dObj)&#xD;&#xA;&#xD;&#xA;            ' Save() metodu MainDocumentPart üzerinde değil, Document (dObj) üzerindedir&#xD;&#xA;            Dim saveMethod = dObj.GetType().GetMethod(&quot;Save&quot;, Type.EmptyTypes)&#xD;&#xA;            If saveMethod IsNot Nothing Then&#xD;&#xA;                saveMethod.Invoke(dObj, Nothing)&#xD;&#xA;            End If&#xD;&#xA;        End Using&#xD;&#xA;    Else&#xD;&#xA;        Dim fallbackPath = System.IO.Path.ChangeExtension(in_strDocxPath, &quot;.txt&quot;)&#xD;&#xA;        System.IO.File.WriteAllText(fallbackPath, out_strRedlineText, System.Text.Encoding.UTF8)&#xD;&#xA;    End If&#xD;&#xA;Else&#xD;&#xA;    Dim fallbackPath = System.IO.Path.ChangeExtension(in_strDocxPath, &quot;.txt&quot;)&#xD;&#xA;    System.IO.File.WriteAllText(fallbackPath, out_strRedlineText, System.Text.Encoding.UTF8)&#xD;&#xA;End If" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="479,277" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtClauses">[dtClauses]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_dictTokenMap">[in_dictTokenMap]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strDocxPath">[out_strDocxPath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strOverallRisk">[out_strOverallRisk]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strRedlineText">[strRedlineText]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" ContinueOnError="False" DisplayName="Write Text File" Encoding="65001" FileName="[out_strAuditJsonPath]" sap:VirtualizedContainerService.HintSize="479,175" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[strAuditJsonText]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_strResponseId = &quot;&quot;&#xD;&#xA;&#xD;&#xA;If Not String.IsNullOrWhiteSpace(in_strAuditJsonPath) AndAlso System.IO.File.Exists(in_strAuditJsonPath) Then&#xD;&#xA;    Dim jsonText As String = System.IO.File.ReadAllText(in_strAuditJsonPath, System.Text.Encoding.UTF8)&#xD;&#xA;    If Not String.IsNullOrWhiteSpace(jsonText) Then&#xD;&#xA;        Dim jObj = Newtonsoft.Json.Linq.JObject.Parse(jsonText)&#xD;&#xA;        Dim tok = jObj.SelectToken(&quot;response_id&quot;)&#xD;&#xA;        If tok Is Nothing Then tok = jObj.SelectToken(&quot;responseId&quot;)&#xD;&#xA;        If tok IsNot Nothing AndAlso tok.Type &lt;&gt; Newtonsoft.Json.Linq.JTokenType.Null Then&#xD;&#xA;            out_strResponseId = tok.ToString().Trim()&#xD;&#xA;        End If&#xD;&#xA;    End If&#xD;&#xA;End If" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="479,277" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strAuditJsonPath">[out_strAuditJsonPath]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strResponseId">[out_strResponseId]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="479,164" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;04 tamamlandi | Genel Risk: &quot; &amp; out_strOverallRisk &amp; &quot; | Madde: &quot; &amp; dtClauses.Rows.Count.ToString() &amp; &quot; | Excel: &quot; &amp; out_strExcelPath]" />
+  </Sequence>
+</Activity>

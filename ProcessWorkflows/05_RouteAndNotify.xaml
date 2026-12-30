@@ -1,0 +1,153 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="_05_RouteAndNotify" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_strSla" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strSubject" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strResolvedCc" Type="OutArgument(x:String)" />
+    <x:Property Name="in_strComplianceRecipient" Type="InArgument(x:String)" />
+    <x:Property Name="out_strResolvedTo" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strRouteDecision" Type="OutArgument(x:String)" />
+    <x:Property Name="in_strResponseId" Type="InArgument(x:String)" />
+    <x:Property Name="in_intClauseCount" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_strSourceFileName" Type="InArgument(x:String)" />
+    <x:Property Name="in_arrAttachments" Type="InArgument(s:String[])" />
+    <x:Property Name="in_strOwnerRecipient" Type="InArgument(x:String)" />
+    <x:Property Name="in_strLegalRecipient" Type="InArgument(x:String)" />
+    <x:Property Name="in_strTestRecipient" Type="InArgument(x:String)" />
+    <x:Property Name="in_boolDevTestActive" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_strOverallRisk" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>_05_RouteAndNotify_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="_05_RouteAndNotify" sap:VirtualizedContainerService.HintSize="1038,730" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,439" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="450,328" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim riskNorm As String = If(in_strOverallRisk, &quot;Low&quot;).Trim()&#xD;&#xA;Dim toList As New System.Collections.Generic.List(Of String)()&#xD;&#xA;Dim ccList As New System.Collections.Generic.List(Of String)()&#xD;&#xA;Dim decision As String = &quot;&quot;&#xD;&#xA;Dim slaText As String = &quot;&quot;&#xD;&#xA;&#xD;&#xA;Select Case riskNorm.ToLowerInvariant()&#xD;&#xA;    Case &quot;critical&quot;&#xD;&#xA;        decision = &quot;ESCALATE_CRITICAL_LEGAL_KVKK&quot;&#xD;&#xA;        slaText = &quot;ACİL (İmzalamayı Durdur — Aynı Gün)&quot;&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strLegalRecipient) Then toList.Add(in_strLegalRecipient.Trim())&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strComplianceRecipient) Then toList.Add(in_strComplianceRecipient.Trim())&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strOwnerRecipient) Then ccList.Add(in_strOwnerRecipient.Trim())&#xD;&#xA;    Case &quot;high&quot;&#xD;&#xA;        decision = &quot;LEGAL_NEGOTIATION&quot;&#xD;&#xA;        slaText = &quot;Yüksek (24 Saat İçinde Hukuk Onayı)&quot;&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strLegalRecipient) Then toList.Add(in_strLegalRecipient.Trim())&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strOwnerRecipient) Then ccList.Add(in_strOwnerRecipient.Trim())&#xD;&#xA;    Case &quot;medium&quot;&#xD;&#xA;        decision = &quot;BUSINESS_REVIEW&quot;&#xD;&#xA;        slaText = &quot;Orta (2 İş Günü)&quot;&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strOwnerRecipient) Then toList.Add(in_strOwnerRecipient.Trim())&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strLegalRecipient) Then ccList.Add(in_strLegalRecipient.Trim())&#xD;&#xA;    Case Else&#xD;&#xA;        decision = &quot;STANDARD_APPROVAL_NOTIFY&quot;&#xD;&#xA;        slaText = &quot;Düşük (Standart Arşiv / Bilgilendirme)&quot;&#xD;&#xA;        If Not String.IsNullOrWhiteSpace(in_strOwnerRecipient) Then toList.Add(in_strOwnerRecipient.Trim())&#xD;&#xA;End Select&#xD;&#xA;&#xD;&#xA;If in_boolDevTestActive Then&#xD;&#xA;    Dim testAddr As String = If(in_strTestRecipient, &quot;&quot;).Trim()&#xD;&#xA;    ccList.Clear()&#xD;&#xA;    toList.Clear()&#xD;&#xA;    If Not String.IsNullOrWhiteSpace(testAddr) Then toList.Add(testAddr)&#xD;&#xA;    decision = &quot;DEVTEST_&quot; &amp; decision&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim fileLabel As String = If(String.IsNullOrWhiteSpace(in_strSourceFileName), &quot;Sozlesme&quot;, in_strSourceFileName.Trim())&#xD;&#xA;&#xD;&#xA;out_strRouteDecision = decision&#xD;&#xA;out_strResolvedTo = String.Join(&quot;;&quot;, toList.Distinct(StringComparer.OrdinalIgnoreCase))&#xD;&#xA;out_strResolvedCc = String.Join(&quot;;&quot;, ccList.Distinct(StringComparer.OrdinalIgnoreCase))&#xD;&#xA;out_strSubject = String.Format(&quot;[{0}][Risk: {1}] Sözleşme İnceleme Raporu - {2}&quot;,&#xD;&#xA;                               If(in_boolDevTestActive, &quot;DEVTEST&quot;, &quot;PROD&quot;),&#xD;&#xA;                               riskNorm,&#xD;&#xA;                               fileLabel)&#xD;&#xA;out_strSla = slaText" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,268" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strOverallRisk">[in_strOverallRisk]</InArgument>
+              <InArgument x:TypeArguments="x:Boolean" x:Key="in_boolDevTestActive">[in_boolDevTestActive]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strTestRecipient">[in_strTestRecipient]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strLegalRecipient">[in_strLegalRecipient]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strComplianceRecipient">[in_strComplianceRecipient]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strOwnerRecipient">[in_strOwnerRecipient]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strRouteDecision">[out_strRouteDecision]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strResolvedTo">[out_strResolvedTo]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strResolvedCc">[out_strResolvedCc]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strSubject">[out_strSubject]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_strSla">[out_strSla]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strSourceFileName">[in_strSourceFileName]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_strResponseId">[in_strResponseId]</InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+        </Sequence>
+      </ui:CommentOut.Body>
+    </ui:CommentOut>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="&#xD;&#xA;&#xD;&#xA;Dim rawRisk As String = If(in_strOverallRisk, &quot;&quot;).Trim()&#xD;&#xA;Dim riskKey As String = rawRisk.ToLowerInvariant()&#xD;&#xA;&#xD;&#xA;Dim riskNorm As String&#xD;&#xA;Select Case riskKey&#xD;&#xA;    Case &quot;critical&quot;, &quot;kritik&quot;&#xD;&#xA;        riskNorm = &quot;Critical&quot;&#xD;&#xA;    Case &quot;high&quot;, &quot;yüksek&quot;, &quot;yuksek&quot;&#xD;&#xA;        riskNorm = &quot;High&quot;&#xD;&#xA;    Case &quot;medium&quot;, &quot;orta&quot;&#xD;&#xA;        riskNorm = &quot;Medium&quot;&#xD;&#xA;    Case &quot;low&quot;, &quot;düşük&quot;, &quot;dusuk&quot;, &quot;&quot;&#xD;&#xA;        riskNorm = &quot;Low&quot;&#xD;&#xA;    Case Else&#xD;&#xA;        riskNorm = rawRisk&#xD;&#xA;End Select&#xD;&#xA;&#xD;&#xA;Dim toList As New System.Collections.Generic.List(Of String)()&#xD;&#xA;Dim ccList As New System.Collections.Generic.List(Of String)()&#xD;&#xA;Dim decision As String = &quot;&quot;&#xD;&#xA;Dim slaText As String = &quot;&quot;&#xD;&#xA;&#xD;&#xA;Dim addRecipients As Action(Of String, System.Collections.Generic.List(Of String)) =&#xD;&#xA;    Sub(addr As String, target As System.Collections.Generic.List(Of String))&#xD;&#xA;        If String.IsNullOrWhiteSpace(addr) Then Return&#xD;&#xA;        For Each part In addr.Split({&quot;;&quot;c, &quot;,&quot;c}, StringSplitOptions.RemoveEmptyEntries)&#xD;&#xA;            Dim trimmed = part.Trim()&#xD;&#xA;            If trimmed.Length &gt; 0 Then target.Add(trimmed)&#xD;&#xA;        Next&#xD;&#xA;    End Sub&#xD;&#xA;&#xD;&#xA;Select Case riskNorm.ToLowerInvariant()&#xD;&#xA;    Case &quot;critical&quot;&#xD;&#xA;        decision = &quot;ESCALATE_CRITICAL_LEGAL_KVKK&quot;&#xD;&#xA;        slaText = &quot;ACİL (İmzalamayı Durdur — Aynı Gün)&quot;&#xD;&#xA;        addRecipients(in_strLegalRecipient, toList)&#xD;&#xA;        addRecipients(in_strComplianceRecipient, toList)&#xD;&#xA;        addRecipients(in_strOwnerRecipient, ccList)&#xD;&#xA;    Case &quot;high&quot;&#xD;&#xA;        decision = &quot;LEGAL_NEGOTIATION&quot;&#xD;&#xA;        slaText = &quot;Yüksek (24 Saat İçinde Hukuk Onayı)&quot;&#xD;&#xA;        addRecipients(in_strLegalRecipient, toList)&#xD;&#xA;        addRecipients(in_strOwnerRecipient, ccList)&#xD;&#xA;    Case &quot;medium&quot;&#xD;&#xA;        decision = &quot;BUSINESS_REVIEW&quot;&#xD;&#xA;        slaText = &quot;Orta (2 İş Günü)&quot;&#xD;&#xA;        addRecipients(in_strOwnerRecipient, toList)&#xD;&#xA;        addRecipients(in_strLegalRecipient, ccList)&#xD;&#xA;    Case Else&#xD;&#xA;        decision = &quot;STANDARD_APPROVAL_NOTIFY&quot;&#xD;&#xA;        slaText = &quot;Düşük (Standart Arşiv / Bilgilendirme)&quot;&#xD;&#xA;        addRecipients(in_strOwnerRecipient, toList)&#xD;&#xA;End Select&#xD;&#xA;&#xD;&#xA;If in_boolDevTestActive Then&#xD;&#xA;    ccList.Clear()&#xD;&#xA;    toList.Clear()&#xD;&#xA;    addRecipients(in_strTestRecipient, toList)&#xD;&#xA;    decision = &quot;DEVTEST_&quot; &amp; decision&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;If toList.Count = 0 Then&#xD;&#xA;    decision = &quot;HOLD_NO_RECIPIENT_&quot; &amp; decision&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim fileLabel As String = If(String.IsNullOrWhiteSpace(in_strSourceFileName), &quot;Sozlesme&quot;, in_strSourceFileName.Trim())&#xD;&#xA;Dim respShort As String = If(String.IsNullOrWhiteSpace(in_strResponseId), &quot;&quot;,&#xD;&#xA;                           in_strResponseId.Trim().Substring(0, Math.Min(8, in_strResponseId.Trim().Length)))&#xD;&#xA;&#xD;&#xA;out_strRouteDecision = decision&#xD;&#xA;out_strResolvedTo = String.Join(&quot;;&quot;, toList.Distinct(StringComparer.OrdinalIgnoreCase))&#xD;&#xA;out_strResolvedCc = String.Join(&quot;;&quot;, ccList.Distinct(StringComparer.OrdinalIgnoreCase))&#xD;&#xA;out_strSubject = If(String.IsNullOrEmpty(respShort),&#xD;&#xA;                    String.Format(&quot;[{0}][Risk: {1}] Sözleşme İnceleme Raporu - {2}&quot;,&#xD;&#xA;                                  If(in_boolDevTestActive, &quot;DEVTEST&quot;, &quot;PROD&quot;), riskNorm, fileLabel),&#xD;&#xA;                    String.Format(&quot;[{0}][Risk: {1}][{2}] Sözleşme İnceleme Raporu - {3}&quot;,&#xD;&#xA;                                  If(in_boolDevTestActive, &quot;DEVTEST&quot;, &quot;PROD&quot;), riskNorm, respShort, fileLabel))&#xD;&#xA;out_strSla = slaText" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="486,268" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strOverallRisk">[in_strOverallRisk]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_boolDevTestActive">[in_boolDevTestActive]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strTestRecipient">[in_strTestRecipient]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strLegalRecipient">[in_strLegalRecipient]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strComplianceRecipient">[in_strComplianceRecipient]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strOwnerRecipient">[in_strOwnerRecipient]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strRouteDecision">[out_strRouteDecision]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strResolvedTo">[out_strResolvedTo]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strResolvedCc">[out_strResolvedCc]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strSubject">[out_strSubject]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strSla">[out_strSla]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSourceFileName">[in_strSourceFileName]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strResponseId">[in_strResponseId]</InArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

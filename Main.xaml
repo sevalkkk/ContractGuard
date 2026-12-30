@@ -1,0 +1,436 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_policyFolderPath" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1038,3783" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strExcelPath" />
+      <Variable x:TypeArguments="x:String" Name="strDocxPath" />
+      <Variable x:TypeArguments="x:String" Name="strAuditJsonPath" />
+      <Variable x:TypeArguments="x:String" Name="strOverallRisk" />
+      <Variable x:TypeArguments="x:String" Name="strFileName" />
+      <Variable x:TypeArguments="x:String" Name="strFilePath" />
+      <Variable x:TypeArguments="x:String" Name="strContractText" />
+      <Variable x:TypeArguments="x:String" Name="strEmailPassword" />
+      <Variable x:TypeArguments="x:String" Name="strEmailAddress" />
+      <Variable x:TypeArguments="x:String" Name="strLegalApproverEmail" />
+      <Variable x:TypeArguments="x:Int32" Name="intSmtpPort" />
+      <Variable x:TypeArguments="x:String" Name="strSmtpHost" />
+      <Variable x:TypeArguments="x:String" Name="strRiskThreshold" />
+      <Variable x:TypeArguments="x:Int32" Name="intMaxRetries" />
+      <Variable x:TypeArguments="x:String" Name="strGeminiModel" />
+      <Variable x:TypeArguments="x:String" Name="strGeminiApiKey" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="dictConfig" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="dictTokenMap" />
+      <Variable x:TypeArguments="x:String" Name="strMaskedText" />
+      <Variable x:TypeArguments="x:String" Name="strJsonResponse" />
+      <Variable x:TypeArguments="x:String" Name="strOutputFolder" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolDevTestActive" />
+      <Variable x:TypeArguments="x:String" Name="strTestRecipient" />
+      <Variable x:TypeArguments="x:String" Name="strLegalRecipient" />
+      <Variable x:TypeArguments="x:String" Name="strComplianceRecipient" />
+      <Variable x:TypeArguments="x:String" Name="strSla" />
+      <Variable x:TypeArguments="x:String" Name="strSubject" />
+      <Variable x:TypeArguments="x:String" Name="strResolvedCc" />
+      <Variable x:TypeArguments="x:String" Name="strResolvedTo" />
+      <Variable x:TypeArguments="x:String" Name="strRouteDecision" />
+      <Variable x:TypeArguments="x:String" Name="strOwnerRecipient" />
+      <Variable x:TypeArguments="x:String" Name="strResponseId" />
+      <Variable x:TypeArguments="x:Int32" Name="intClausesRowCount" />
+      <Variable x:TypeArguments="x:String" Name="strMailStatus" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolMailSent" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Yapılandırma sözlüğünü (dictConfig), SMTP ayarlarını (smtp.gmail.com:587) ve işlenecek kaynak sözleşme dosya yollarını doğrular.&#xA;&#xA;Eksik kritik parametrelerde akışı güvenli şekilde durdurur; oturum, izleme (responseId) ve test modu (DEVTEST_ACTIVE) bayraklarını hazırlar.&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;Validates the configuration dictionary (dictConfig), SMTP settings (smtp.gmail.com:587), and source contract file paths.&#xA;&#xA;Halts safely on missing critical parameters and initializes tracking identifiers (responseId) as well as test-mode flags (DEVTEST_ACTIVE)." DisplayName="00_ReadConfig.xaml - Invoke Workflow File (ProcessWorkflows\flowagent\00_ReadConfig.xaml.xaml)" sap:VirtualizedContainerService.HintSize="479,429" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="ProcessWorkflows\00_ReadConfig.xaml.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strConfigPath">[System.IO.Path.Combine(Environment.CurrentDirectory, "Data", "Config.xlsx")]</InArgument>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_dictConfig">[dictConfig]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <Assign sap2010:Annotation.AnnotationText="optional..." sap:VirtualizedContainerService.HintSize="479,146" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[dictConfig]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" xml:space="preserve">[New System.Collections.Generic.Dictionary(Of String, String)(System.StringComparer.OrdinalIgnoreCase) From {
+    {"GeminiModel", "gemini-3.5-flash-lite"},
+    {"MaxRetries", "3"},
+    {"RiskThreshold", "High"},
+    {"SmtpHost", "smtp.gmail.com"},
+    {"SmtpPort", "587"},
+    {"LegalApproverEmail", "hukuk@ornek.com"},
+    {"GeminiApiKey", ""},
+    {"EmailAddress", "sevalnazkarahan@gmail.com"},
+    {"EmailPassword", ""},
+    {"DEVTEST_MAIL", "sevalnazkarahan@gmail.com"},
+    {"DEVTEST_ACTIVE", "ON"},
+    {"server", "smtp.gmail.com"},
+    {"portNo", "587"},
+    {"mailAddress", "sevalnazkarahan@gmail.com"},
+    {"inputFolderPath", ".\Data\Input\"},
+    {"outputFolderPath", ".\Data\Output\"},
+	{"TestRecipient", ""},
+    {"LegalRecipient", "sevalnazkarahan@gmail.com"},
+    {"ComplianceRecipient", ""},
+    {"OwnerRecipient", ""}
+}]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,582" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_15">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strGeminiApiKey]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("GeminiApiKey"), dictConfig("GeminiApiKey").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_16">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strGeminiModel]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("GeminiModel") AndAlso Not String.IsNullOrWhiteSpace(dictConfig("GeminiModel")), dictConfig("GeminiModel").Trim(), "gemini-2.5-flash")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_17">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[intMaxRetries]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("MaxRetries") AndAlso Integer.TryParse(dictConfig("MaxRetries"), Nothing), CInt(dictConfig("MaxRetries")), 3)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_18">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strRiskThreshold]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("RiskThreshold") AndAlso Not String.IsNullOrWhiteSpace(dictConfig("RiskThreshold")), dictConfig("RiskThreshold").Trim(), "High")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_19">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strSmtpHost]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("SmtpHost") AndAlso Not String.IsNullOrWhiteSpace(dictConfig("SmtpHost")), dictConfig("SmtpHost").Trim(), "smtp.gmail.com")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_20">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[intSmtpPort]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("SmtpPort") AndAlso Integer.TryParse(dictConfig("SmtpPort"), Nothing), CInt(dictConfig("SmtpPort")), 587)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_21">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strLegalApproverEmail]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("LegalApproverEmail"), dictConfig("LegalApproverEmail").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_22">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strEmailAddress]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("EmailAddress"), dictConfig("EmailAddress").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_23">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strEmailPassword]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("EmailPassword") AndAlso dictConfig("EmailPassword") IsNot Nothing, dictConfig("EmailPassword").Replace(" ", "").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_24">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strOutputFolder]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("outputFolderPath"), dictConfig("outputFolderPath").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_25">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Boolean">[boolDevTestActive]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Boolean">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("DEVTEST_ACTIVE") AndAlso dictConfig("DEVTEST_ACTIVE") IsNot Nothing, {"on", "1", "true", "yes", "evet"}.Contains(dictConfig("DEVTEST_ACTIVE").ToString().Trim().ToLowerInvariant()), False)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_26">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strTestRecipient]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("TestRecipient"), dictConfig("TestRecipient").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_27">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strLegalRecipient]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("LegalRecipient"), dictConfig("LegalRecipient").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_28">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strComplianceRecipient]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("ComplianceRecipient"), dictConfig("ComplianceRecipient").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_29">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strOwnerRecipient]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(dictConfig IsNot Nothing AndAlso dictConfig.ContainsKey("OwnerRecipient"), dictConfig("OwnerRecipient").Trim(), "")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MultipleAssign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Kaynak sözleşme dosyasını (DOCX/PDF vb.) okur, ham metni ve yapısal bölümleri çıkarır.&#xA;&#xA;Madde sayısını (intClauseCount) hesaplar ve sonraki analiz/raporlama katmanları için standart girdi üretir.&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;Reads the source contract file (DOCX/PDF, etc.) and extracts raw text along with structural sections.&#xA;&#xA;Computes the clause count (intClauseCount) and produces standardized inputs for downstream analysis and reporting." DisplayName="01_IngestAndExtract - Invoke Workflow File (ProcessWorkflows\01_IngestAndExtract.xaml)" sap:VirtualizedContainerService.HintSize="479,384" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="ProcessWorkflows\01_IngestAndExtract.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strFileName">[strFileName]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strFilePath">[strFilePath]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strContractText">[strContractText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Sözleşme metinlerindeki, loglardaki, raporlardaki ve dış sistemlere/LLM'e gidecek verilerdeki kişisel verileri (TC/kimlik no, ad-soyad, e-posta, telefon, IBAN, adres vb.) maskeler veya anonimleştirir. KVKK/GDPR uyumu sağlar, DEVTEST ve üretim kayıtlarında hassas veri sızıntısını önler.&#xD;&#xA;&#xD;&#xA;Masks or anonymizes personally identifiable information (national IDs, names, emails, phone numbers, IBANs, addresses, etc.) across contract text, logs, reports, and payloads sent to external systems or LLMs. Supports KVKK/GDPR compliance and prevents sensitive data leaks in DEVTEST and production runs." DisplayName="02_MaskPII - Invoke Workflow File (ProcessWorkflows\02_MaskPII.xaml)" sap:VirtualizedContainerService.HintSize="479,384" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="ProcessWorkflows\02_MaskPII.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_dictTokenMap">[dictTokenMap]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strMaskedText">[strMaskedText]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strText">[strContractText]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Çıkarılan sözleşme maddelerini hukuki, KVKK ve ticari risk kriterlerine göre değerlendirir.&#xA;&#xA;Genel risk seviyesini (ör. Critical) normalize eder ve bulguları raporlama katmanına aktarır.&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;Evaluates extracted clauses against legal, KVKK/privacy, and commercial risk criteria.&#xA;&#xA;Normalizes the overall risk rating (e.g., Critical) and passes findings to the reporting stage." DisplayName="03_ClauseAndRiskAgent - Invoke Workflow File (ProcessWorkflows\03_ClauseAndRiskAgent.xaml)" sap:VirtualizedContainerService.HintSize="479,369" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="ProcessWorkflows\03_ClauseAndRiskAgent.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strJsonResponse">[strJsonResponse]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strModel">[strGeminiModel]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strApiKey">[strGeminiApiKey]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strMaskedText">[strMaskedText]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Analiz sonuçlarından çıktı dosyalarını (Excel, DOCX ve proje kurgusuna göre 3. dosya/rapor yolu) üretir.&#xA;&#xA;Gönderim öncesi mevcut disk yollarını doğrular ve ek dizisine hazırlar.&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;Generates output files from analysis results (Excel, DOCX, and the project-configured third file/report path).&#xA;&#xA;Verifies existing disk paths prior to dispatch and prepares the attachment collection." DisplayName="04_BuildDeliverables - Invoke Workflow File (ProcessWorkflows\04_BuildDeliverables.xaml)" sap:VirtualizedContainerService.HintSize="479,384" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="ProcessWorkflows\04_BuildDeliverables.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:Int32" x:Key="out_clausesRowCount">[intClausesRowCount]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strResponseId">[strResponseId]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strOverallRisk">[strOverallRisk]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strAuditJsonPath">[strAuditJsonPath]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strDocxPath">[strDocxPath]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strExcelPath">[strExcelPath]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strFileName">[strFileName]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strOutputFolder">[dictConfig("outputFolderPath")]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_dictTokenMap">[dictTokenMap]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strJsonResponse">[strJsonResponse]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Risk seviyesi, SLA kuralı ve DEVTEST durumuna göre alıcı (strResolvedTo), CC (strResolvedCc), konu (strSubject) ve karar kodunu (strRouteDecision) belirler.&#xA;&#xA;DEVTEST aktifse gerçek alıcıları bastırıp strTestRecipient adresine yönlendirir; alıcı yoksa HOLD_NO_RECIPIENT_ ile gönderimi bloklar.&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;Determines recipients (strResolvedTo), CC (strResolvedCc), subject (strSubject), and routing decision (strRouteDecision) based on risk level, SLA rules, and DEVTEST status.&#xA;&#xA;Suppresses production recipients in DEVTEST mode in favor of strTestRecipient, and blocks dispatch with HOLD_NO_RECIPIENT_ when no recipient is available." DisplayName="05_RouteAndNotify - Invoke Workflow File (ProcessWorkflows\05_RouteAndNotify.xaml)" sap:VirtualizedContainerService.HintSize="479,459" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="ProcessWorkflows\05_RouteAndNotify.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strSla">[strSla]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strSubject">[strSubject]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strResolvedCc">[strResolvedCc]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strComplianceRecipient">[strComplianceRecipient]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strResolvedTo">[strResolvedTo]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strRouteDecision">[strRouteDecision]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strResponseId">[strResponseId]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_intClauseCount">[intClausesRowCount]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSourceFileName">[strFileName]</InArgument>
+        <InArgument x:TypeArguments="s:String[]" x:Key="in_arrAttachments">[{strExcelPath, strDocxPath, strAuditJsonPath}]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strOwnerRecipient">[strOwnerRecipient]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strLegalRecipient">[strLegalRecipient]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strTestRecipient">[strTestRecipient]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_boolDevTestActive">[boolDevTestActive]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strOverallRisk">[strOverallRisk]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="05_RouteAndNotify çıktılarını ve güvenlik kapısını (boolShouldSend) kontrol ederek SMTP üzerinden HTML bildirim gönderir.&#xA;&#xA;Invoke Code ile mevcut ekleri tekilleştirir (io_listValidAttachments), Gmail App Password boşluklarını temizler ve out_boolMailSent / out_strMailStatus ile log kaydı üretir.&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;Evaluates 05_RouteAndNotify outputs and the guard condition (boolShouldSend) before sending an HTML notification over SMTP.&#xA;&#xA;Deduplicates existing attachments via Invoke Code (io_listValidAttachments), strips spaces from the Gmail App Password, and records execution status via out_boolMailSent and out_strMailStatus." DisplayName="06_SendNotification - Invoke Workflow File (ProcessWorkflows\06_SendNotification.xaml)" sap:VirtualizedContainerService.HintSize="479,459" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="ProcessWorkflows\06_SendNotification.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strMailStatus">[strMailStatus]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolMailSent">[boolMailSent]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSenderPassword">[strEmailPassword]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSenderEmail">sevalnazkarahan@gmail.com</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_intSmtpPort">[intSmtpPort]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpHost">[strSmtpHost]</InArgument>
+        <InArgument x:TypeArguments="s:String[]" x:Key="in_arrAttachments">[{strFilePath,strExcelPath,strDocxPath}]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_intClausesRowCount">[intClausesRowCount]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strResponseId">[strResponseId]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSourceFileName">[strFileName]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSla">[strSla]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSubject">[strSubject]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strResolvedCc">[strResolvedCc]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strResolvedTo">[strResolvedTo]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strRouteDecision">[strRouteDecision]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_boolDevTestActive">[boolDevTestActive]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="479,164" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;&quot;]" />
+  </Sequence>
+</Activity>
